@@ -1,0 +1,4 @@
+# Dữ liệu lớn, không đưa vào Git
+data/fer2013/
+downloads/
+__pycache__/

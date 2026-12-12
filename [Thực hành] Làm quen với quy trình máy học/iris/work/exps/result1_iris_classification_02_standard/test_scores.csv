@@ -1,0 +1,9 @@
+,accuracy
+baseline_LR,0.98
+baseline_LDA,0.98
+baseline_KNN,0.98
+baseline_CART,0.98
+baseline_SVM,0.98
+baseline_NB,0.96
+tuned_KNN,0.96
+tuned_SVM,0.96

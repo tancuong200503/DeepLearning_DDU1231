@@ -1,0 +1,15 @@
+# Tài liệu gốc của giảng viên (ZIP + sách PDF), không đưa vào Git
+/02 - Qui trình học sâu (17 tháng 09)/
+
+# File nén và tài liệu PDF
+*.zip
+*.pdf
+
+# Cache Python/Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# File hệ điều hành
+desktop.ini
+Thumbs.db

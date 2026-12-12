@@ -1,0 +1,17 @@
+experiment,model,accuracy
+minmax,baseline_LDA,0.98
+minmax,baseline_KNN,0.98
+minmax,baseline_CART,0.98
+minmax,baseline_SVM,0.98
+minmax,tuned_SVM,0.98
+minmax,tuned_KNN,0.98
+minmax,baseline_NB,0.96
+minmax,baseline_LR,0.9
+standard,baseline_LR,0.98
+standard,baseline_LDA,0.98
+standard,baseline_KNN,0.98
+standard,baseline_CART,0.98
+standard,baseline_SVM,0.98
+standard,baseline_NB,0.96
+standard,tuned_KNN,0.96
+standard,tuned_SVM,0.96

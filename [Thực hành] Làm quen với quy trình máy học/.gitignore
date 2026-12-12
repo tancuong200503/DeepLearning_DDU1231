@@ -1,0 +1,27 @@
+# Tài liệu gốc đã giải nén — giữ trên máy, không đưa vào Git
+iris/data/
+iris/eda/
+iris/preprocessing/
+iris/models/
+iris/exps/
+titanic/*.csv
+fer13/*.ipynb
+fer13/*.html
+fer13/Fer13/
+fer13/desktop.ini
+
+# Dữ liệu lớn và file tải về
+fer13/work/data/fer2013/
+fer13/work/downloads/
+
+# Artifact có thể tái tạo / không cần thiết
+**/__pycache__/
+**/.ipynb_checkpoints/
+**/desktop.ini
+**/*.joblib
+**/*.pt
+iris/work/exps/feature1/
+iris/work/exps/data/
+
+# File tạm
+*.tmp
