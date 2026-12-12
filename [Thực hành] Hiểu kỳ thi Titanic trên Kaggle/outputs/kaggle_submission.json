@@ -1,0 +1,12 @@
+{
+  "competition": "titanic",
+  "submitted_at": "2026-12-12",
+  "description": "PyTorch MLP - Initial Titanic Submission",
+  "file": "submission.csv",
+  "sha256": "37eed7b2d0efbe49c88efa5426818b405a5073f9979ecc8f43b3d6aaea8fa1f1",
+  "rows": 418,
+  "public_score": 0.77511,
+  "validation_accuracy": 0.8435754189944135,
+  "device": "cpu",
+  "evidence": "titanic.png"
+}

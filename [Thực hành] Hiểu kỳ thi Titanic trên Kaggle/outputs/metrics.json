@@ -1,0 +1,10 @@
+{
+  "device": "cpu",
+  "train_size": 712,
+  "validation_size": 179,
+  "input_features": 18,
+  "best_epoch": 15,
+  "best_val_acc": 0.8435754189944135,
+  "submission_survived": 164,
+  "submission_not_survived": 254
+}
