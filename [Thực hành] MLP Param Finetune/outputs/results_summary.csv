@@ -1,0 +1,11 @@
+,value
+ch13_load_accuracy,0.9777777791023254
+ch15_custom_mape,0.19115610420703888
+ch16_baseline,0.8366666734218597
+ch16_input_dropout,0.8176190614700317
+ch16_hidden_dropout,0.8226190567016601
+ch17_fixed,0.9057
+ch17_linear,0.8962
+ch17_exponential,0.9057
+ch17_lambda,0.7264
+ch18_dataloader,0.5555555820465088

@@ -1,0 +1,41 @@
+{
+  "ch13_state_dict_accuracy": 0.9778,
+  "ch13_copy_accuracy": 0.9778,
+  "ch13_load_accuracy": 0.9778,
+  "ch14_activation_accuracy": {
+    "Sigmoid": 0.5,
+    "Tanh": 0.782,
+    "ReLU": 0.979,
+    "ReLU6": 0.979,
+    "LeakyReLU": 0.983
+  },
+  "ch14_activation_layer0_grad": {
+    "Sigmoid": 6e-06,
+    "Tanh": 0.014417,
+    "ReLU": 0.042454,
+    "ReLU6": 0.042454,
+    "LeakyReLU": 0.045548
+  },
+  "ch15_custom_mape": 0.1912,
+  "ch16_dropout": {
+    "baseline": {
+      "mean": 0.8367,
+      "std": 0.1048
+    },
+    "input_dropout": {
+      "mean": 0.8176,
+      "std": 0.0659
+    },
+    "hidden_dropout": {
+      "mean": 0.8226,
+      "std": 0.0898
+    }
+  },
+  "ch17_lr_schedule_accuracy": {
+    "fixed": 0.9057,
+    "linear": 0.8962,
+    "exponential": 0.9057,
+    "lambda": 0.7264
+  },
+  "ch18_dataloader_accuracy": 0.5556
+}
