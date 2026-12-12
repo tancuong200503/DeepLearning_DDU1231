@@ -1,0 +1,13 @@
+graph main_graph (
+  %features[FLOAT, 1x4]
+) initializers (
+  %hidden.weight[FLOAT, 8x4]
+  %hidden.bias[FLOAT, 8]
+  %output.weight[FLOAT, 3x8]
+  %output.bias[FLOAT, 3]
+) {
+  %/hidden/Gemm_output_0 = Gemm[alpha = 1, beta = 1, transB = 1](%features, %hidden.weight, %hidden.bias)
+  %/act/Relu_output_0 = Relu(%/hidden/Gemm_output_0)
+  %logits = Gemm[alpha = 1, beta = 1, transB = 1](%/act/Relu_output_0, %output.weight, %output.bias)
+  return %logits
+}

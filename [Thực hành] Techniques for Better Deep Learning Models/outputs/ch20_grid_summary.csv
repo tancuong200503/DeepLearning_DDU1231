@@ -1,0 +1,6 @@
+experiment,best_score,best_params
+batch_epoch,0.7213541666666666,"{'batch_size': 10, 'max_epochs': 50}"
+optimizer,0.6966145833333334,{'optimizer': <class 'torch.optim.adamax.Adamax'>}
+activation,0.69921875,{'module__activation': <class 'torch.nn.modules.activation.ReLU'>}
+weight_init,0.703125,{'module__weight_init': <function xavier_uniform_ at 0x0000010C66A5D760>}
+dropout_neurons,0.7096354166666666,"{'module__dropout_rate': 0.2, 'module__n_neurons': 30}"

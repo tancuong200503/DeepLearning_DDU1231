@@ -1,0 +1,54 @@
+{
+  "ch19_skorch_cv_mean": 0.7551,
+  "ch19_skorch_cv_std": 0.0743,
+  "ch19_grid_best": {
+    "score": 0.6253,
+    "params": {
+      "lr": 0.001,
+      "max_epochs": 80,
+      "module__n_layers": 1
+    }
+  },
+  "ch20_grids": [
+    {
+      "experiment": "batch_epoch",
+      "best_score": 0.7213541666666666,
+      "best_params": "{'batch_size': 10, 'max_epochs': 50}"
+    },
+    {
+      "experiment": "optimizer",
+      "best_score": 0.6966145833333334,
+      "best_params": "{'optimizer': <class 'torch.optim.adamax.Adamax'>}"
+    },
+    {
+      "experiment": "activation",
+      "best_score": 0.69921875,
+      "best_params": "{'module__activation': <class 'torch.nn.modules.activation.ReLU'>}"
+    },
+    {
+      "experiment": "weight_init",
+      "best_score": 0.703125,
+      "best_params": "{'module__weight_init': <function xavier_uniform_ at 0x0000010C66A5D760>}"
+    },
+    {
+      "experiment": "dropout_neurons",
+      "best_score": 0.7096354166666666,
+      "best_params": "{'module__dropout_rate': 0.2, 'module__n_neurons': 30}"
+    }
+  ],
+  "ch21_resume_accuracy": 0.6537,
+  "ch21_early_stop_best_accuracy": 0.6537,
+  "ch21_early_stop_best_epoch": 1,
+  "ch22_iris_accuracy": 0.9778,
+  "ch22_onnx_nodes": [
+    "Gemm",
+    "Relu",
+    "Gemm"
+  ],
+  "ch23_final": {
+    "test_mse": 0.2931,
+    "test_mae": 0.3624,
+    "test_rmse": 0.5414,
+    "test_r2": 0.7767
+  }
+}

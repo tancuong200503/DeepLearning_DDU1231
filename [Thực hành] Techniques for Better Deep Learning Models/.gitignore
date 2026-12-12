@@ -1,0 +1,19 @@
+# Checkpoint / artifact có thể tái tạo
+checkpoints/
+outputs/*.pt
+outputs/*.pth
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+
+# File tạm / hệ điều hành
+*.tmp
+*.log
+*.bak
+*.swp
+desktop.ini
+Thumbs.db
+.DS_Store
