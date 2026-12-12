@@ -1,0 +1,13 @@
+{
+  "pima_ch7_train_accuracy": 0.7591,
+  "pima_ch8_test_accuracy": 0.6176,
+  "pima_cv_mean": 0.6523,
+  "pima_cv_std": 0.0158,
+  "iris_test_accuracy": 1.0,
+  "sonar_wide_cv_mean": 0.7379,
+  "sonar_wide_cv_std": 0.0468,
+  "sonar_deep_cv_mean": 0.7862,
+  "sonar_deep_cv_std": 0.0507,
+  "sonar_final_test_accuracy": 0.9048,
+  "sonar_roc_auc": 0.9378
+}
