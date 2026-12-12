@@ -1,8 +1,8 @@
 # Thực hành Techniques for Better Deep Learning Models
 
 Notebook bám sát **DLPytorch - Chapter 13-23 - Techniques for Better Deep Learning Models.pdf**.
-Chương 13–18 đã hoàn thành trong bài **MLP Param Finetune** nên được tái sử dụng, không chạy lại.
-Bài này chỉ triển khai các chương còn thiếu 19–23.
+Chương 13–18 đã hoàn thành trong bài **MLP Param Finetune** và được kế thừa;
+bài này triển khai các chương còn thiếu 19–23.
 
 ## Đối chiếu Chapter 13–18 (đã làm trước đó)
 
@@ -50,7 +50,7 @@ Ghi chú:
 │   ├── iris.onnx
 │   ├── iris_onnx_graph.txt
 │   └── results_summary.json
-├── checkpoints/                 # epoch-4.pth, best_model.pth (không commit)
+├── checkpoints/                 # epoch-4.pth, best_model.pth
 ├── figures/training_metrics.png
 ├── reports/better_deep_learning.html
 └── README.md
@@ -65,18 +65,21 @@ Ghi chú:
 
 Các dữ liệu công khai, kích thước nhỏ, dùng cho học tập.
 
-## Môi trường và chạy lại
+## Môi trường và chạy notebook
 
-Đã bổ sung vào Conda `deep_learning`: `skorch 1.4.0`, `onnx 1.23.2` (PyTorch 2.14.0 CPU đã có).
+Conda `deep_learning`, Python 3.12.14; PyTorch 2.14.0 CPU, `skorch 1.4.0`,
+`onnx 1.23.2`, scikit-learn, pandas, numpy, matplotlib.
 
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-Set-Location -LiteralPath "D:\workspace\DeepLearning_DDU1231\[Thực hành] Techniques for Better Deep Learning Models"
-& "D:\anaconda3\envs\deep_learning\python.exe" -m nbconvert `
-  --to notebook --execute --inplace `
-  --ExecutePreprocessor.timeout=1800 `
-  --ExecutePreprocessor.kernel_name=deep_learning better_deep_learning.ipynb
+```cmd
+conda activate deep_learning
+jupyter lab
 ```
 
-Chưa commit/push. Tài liệu gốc trong `07 - Tối ưu hóa mạng học sâu/` và các bài đã
-hoàn thành khác không bị sửa.
+Mở `better_deep_learning.ipynb` với kernel `Python (deep_learning)`.
+
+Hoặc chạy không giao diện:
+
+```cmd
+conda activate deep_learning
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 --ExecutePreprocessor.kernel_name=deep_learning better_deep_learning.ipynb
+```

@@ -3,9 +3,7 @@
 Bài thực hành áp dụng quy trình 6 bước trong **Part III — Projects** của sách
 *Machine Learning Mastery With Python* cho 3 bài toán: Iris, Titanic và FER2013.
 
-> Trạng thái: **cả 3 bài đã hoàn thành**. Đây là bài thực hành, không phải Lab03 chính thức.
-> Tài liệu gốc của giảng viên trong `../02 - Qui trình học sâu (17 tháng 09)/`
-> được giữ nguyên và không đưa vào Git.
+> Trạng thái: cả 3 bài đã hoàn thành.
 
 ## Tổng hợp kết quả
 
@@ -23,7 +21,6 @@ Chi tiết và hạn chế của từng bài: xem [TONG_HOP_KET_QUA.md](TONG_HOP
 [Thực hành] Làm quen với quy trình máy học/
 ├── README.md
 ├── TONG_HOP_KET_QUA.md
-├── .gitignore
 ├── iris/
 │   └── work/          # notebook EDA, preprocessing, model1/model2 + kết quả
 ├── titanic/
@@ -32,33 +29,37 @@ Chi tiết và hạn chế của từng bài: xem [TONG_HOP_KET_QUA.md](TONG_HOP
     └── work/          # notebook CNN + figures + outputs + báo cáo HTML
 ```
 
-Mỗi bài đều có `README.md` riêng trong thư mục `work/`:
+Mỗi bài có `README.md` riêng trong thư mục `work/`:
 [Iris](<iris/work/README.md>), [Titanic](<titanic/work/README.md>),
 [FER13](<fer13/work/README.md>).
 
-Thư mục gốc `iris/{data,eda,preprocessing,models,exps}`, `titanic/*.csv` và
-`fer13/{Fer13,*.ipynb,*.html}` là tài liệu/demo gốc, được giữ nguyên trên máy
-nhưng không đưa vào Git.
+Các thư mục ngoài `work/` chứa tư liệu tham khảo và dữ liệu gốc của từng bài.
 
 ## Môi trường
 
-- Conda `deep_learning`: `D:\anaconda3\envs\deep_learning\python.exe`
-- Python 3.12.14; numpy, pandas, scipy, scikit-learn, matplotlib, seaborn,
-  openpyxl, joblib, torch 2.14.0 (CPU), torchvision, jupyter/nbconvert.
-- Máy không có CUDA; FER13 vẫn huấn luyện được trên CPU trong khoảng 14 phút.
+- Conda `deep_learning`, Python 3.12.14.
+- numpy, pandas, scipy, scikit-learn, matplotlib, seaborn, openpyxl, joblib,
+  torch 2.14.0 (CPU), torchvision, jupyter/nbconvert.
+- Máy không có CUDA; FER13 huấn luyện trên CPU khoảng 14 phút.
 
-## Dữ liệu và Git
+## Dữ liệu
 
-- FER2013: `fer13/work/data/fer2013/fer2013.csv` (287 MB) — **không commit**;
-  MD5 `f8428a1edbd21e88f42c73edd2a14f95`, hướng dẫn tải trong
+- Iris: `iris/work/data/iris.csv`.
+- Titanic: `titanic/work/data/{train,test,gender_submission}.csv`.
+- FER2013: `fer13/work/data/fer2013/fer2013.csv`, MD5
+  `f8428a1edbd21e88f42c73edd2a14f95`; hướng dẫn tải trong
   [README FER13](<fer13/work/README.md>).
-- `.gitignore` loại trừ: dữ liệu FER2013, file tải về, ZIP, PDF, tài liệu gốc
-  của giảng viên, checkpoint `.pt`/`.joblib`, cache và `desktop.ini`.
-- Giữ lại: notebook, mã nguồn, CSV kết quả, JSON metric, hình ảnh và báo cáo HTML.
 
-## Chạy lại
+## Chạy notebook
 
-Mỗi README trong `work/` có lệnh `nbconvert` tương ứng. Không cần chạy lại
-để xem kết quả: notebook đã lưu output và báo cáo HTML đã được tạo.
+Từ thư mục này:
 
-Không commit/push tự động.
+```cmd
+conda activate deep_learning
+jupyter lab
+```
+
+Mở notebook trong `iris/work`, `titanic/work` hoặc `fer13/work` và chọn kernel
+`Python (deep_learning)`.
+
+Có thể chạy không giao diện bằng `nbconvert`; mỗi README trong `work/` có lệnh tương ứng.

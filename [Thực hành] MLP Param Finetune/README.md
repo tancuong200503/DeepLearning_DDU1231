@@ -31,7 +31,7 @@ Ghi chú:
 │   ├── ionosphere.csv
 │   └── california_housing.csv
 ├── outputs/
-│   ├── iris_model_state.pth    # checkpoint (không commit)
+│   ├── iris_model_state.pth    # checkpoint cục bộ
 │   ├── results_summary.json
 │   └── results_summary.csv
 ├── figures/
@@ -54,21 +54,23 @@ Ghi chú:
 | Sonar | UCI Connectionist Bench; CSV theo liên kết trong sách: <https://raw.githubusercontent.com/jbrownlee/Datasets/master/sonar.csv> |
 | Ionosphere | UCI Ionosphere; CSV theo liên kết trong sách: <https://raw.githubusercontent.com/jbrownlee/Datasets/master/ionosphere.csv> |
 
-Các bộ dữ liệu công khai, kích thước nhỏ, dùng cho học tập. File CSV trong `data/` được phép chia sẻ.
+Các bộ dữ liệu công khai, kích thước nhỏ, dùng cho học tập.
 
-## Môi trường và chạy lại
+## Môi trường và chạy notebook
 
-- Conda `deep_learning`: `D:\anaconda3\envs\deep_learning\python.exe`
+- Conda `deep_learning`, Python 3.12.14.
 - PyTorch 2.14.0 CPU, scikit-learn, pandas, numpy, matplotlib, tqdm.
 
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-Set-Location -LiteralPath "D:\workspace\DeepLearning_DDU1231\[Thực hành] MLP Param Finetune"
-& "D:\anaconda3\envs\deep_learning\python.exe" -m nbconvert `
-  --to notebook --execute --inplace `
-  --ExecutePreprocessor.timeout=1200 `
-  --ExecutePreprocessor.kernel_name=deep_learning mlp_finetune.ipynb
+```cmd
+conda activate deep_learning
+jupyter lab
 ```
 
-Chưa commit/push. Tài liệu gốc trong `06 - MLP và Mạng học sâu/` và các bài đã hoàn thành
-khác không bị sửa.
+Mở `mlp_finetune.ipynb` với kernel `Python (deep_learning)`.
+
+Hoặc chạy không giao diện:
+
+```cmd
+conda activate deep_learning
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1200 --ExecutePreprocessor.kernel_name=deep_learning mlp_finetune.ipynb
+```

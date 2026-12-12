@@ -40,9 +40,9 @@ Nhận xét:
 ```
 [Thực hành] CNN Models/
 ├── cnn_models.ipynb            # notebook chính, đã chạy 10/10 code cell
-├── data/                       # MNIST + CIFAR-10 (không commit)
+├── data/                       # MNIST + CIFAR-10 (dữ liệu cục bộ)
 ├── outputs/
-│   ├── cifar10_model.pth       # checkpoint, không commit
+│   ├── cifar10_model.pth       # checkpoint cục bộ
 │   ├── results_table.csv
 │   └── results_summary.json
 ├── figures/
@@ -60,21 +60,23 @@ Nhận xét:
 
 - MNIST: tải qua `torchvision.datasets.MNIST`, nguồn gốc LeCun et al.
 - CIFAR-10: tải qua `torchvision.datasets.CIFAR10`, nguồn gốc Krizhevsky et al.
-- Dữ liệu được tải vào `data/`, **không đưa lên Git**; notebook tự tải lại nếu chưa có.
+- Dữ liệu được tải vào `data/`; notebook tự tải lại nếu chưa có.
 
-## Môi trường và chạy lại
+## Môi trường và chạy notebook
 
-- Conda `deep_learning`: `D:\anaconda3\envs\deep_learning\python.exe`
-- PyTorch 2.14.0 CPU, torchvision 0.29.0, matplotlib, pandas.
+Conda `deep_learning`, Python 3.12.14; PyTorch 2.14.0 CPU, torchvision 0.29.0,
+matplotlib, pandas.
 
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-Set-Location -LiteralPath "D:\workspace\DeepLearning_DDU1231\[Thực hành] CNN Models"
-& "D:\anaconda3\envs\deep_learning\python.exe" -m nbconvert `
-  --to notebook --execute --inplace `
-  --ExecutePreprocessor.timeout=1800 `
-  --ExecutePreprocessor.kernel_name=deep_learning cnn_models.ipynb
+```cmd
+conda activate deep_learning
+jupyter lab
 ```
 
-Chưa commit/push. Tài liệu gốc trong `08 - Mô hình mạng CNN (12 tháng 11)/` và các bài
-đã hoàn thành khác không bị sửa.
+Mở `cnn_models.ipynb` với kernel `Python (deep_learning)`.
+
+Hoặc chạy không giao diện:
+
+```cmd
+conda activate deep_learning
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 --ExecutePreprocessor.kernel_name=deep_learning cnn_models.ipynb
+```

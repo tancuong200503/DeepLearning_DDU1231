@@ -1,7 +1,7 @@
 # Iris — [Thực hành] Làm quen với quy trình máy học (đã hoàn thành)
 
-Thư mục này chứa bản thực hành Iris, sao chép từ tài liệu gốc trong `[Thực hành] Làm quen với quy trình máy học/iris/{eda,preprocessing,models}`.
-Tài liệu gốc không bị sửa.
+Thư mục này chứa bản thực hành Iris, sao chép từ tư liệu gốc trong
+`../{eda,preprocessing,models}`.
 
 ## Cấu trúc
 
@@ -51,19 +51,17 @@ work/
 
 ## Chạy lại
 
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-$py = "D:\anaconda3\envs\deep_learning\python.exe"
+Từ thư mục `iris/work`:
 
-cd "D:\workspace\DeepLearning_DDU1231\[Thực hành] Làm quen với quy trình máy học\iris\work\eda"
-& $py -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=deep_learning eda.ipynb
+```cmd
+conda activate deep_learning
 
-cd "..\preprocessing"
-& $py -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=deep_learning preprocessing.ipynb
-
-cd "..\models"
-& $py -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=deep_learning model1.ipynb
-& $py -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=deep_learning model2.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=deep_learning eda\eda.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=deep_learning preprocessing\preprocessing.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=deep_learning models\model1.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=deep_learning models\model2.ipynb
 ```
 
-Môi trường đã cài thêm `seaborn 0.13.2`, `openpyxl 3.1.5`. Không commit/push.
+Hoặc mở `jupyter lab` và chạy từng notebook với kernel `Python (deep_learning)`.
+
+Môi trường sử dụng `seaborn 0.13.2`, `openpyxl 3.1.5`.

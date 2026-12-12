@@ -51,31 +51,29 @@ Cả 3 bộ dữ liệu đều là dữ liệu công khai, kích thước nhỏ,
 | Bộ dữ liệu | Kích thước | Nhãn | Nguồn gốc / bản dùng |
 |---|---|---|---|
 | Pima Indians Diabetes | 768 × 9 (8 đặc trưng) | 0/1 (268 ca dương) | UCI / National Institute of Diabetes and Digestive and Kidney Diseases; CSV theo liên kết trong sách: <https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv> |
-| Iris | 150 × 5 (4 đặc trưng) | 3 lớp, 50 mẫu/lớp | UCI Iris: <https://archive.ics.uci.edu/dataset/53/iris>; bản CSV dùng trong bài lấy từ dữ liệu Iris có sẵn trong workspace |
+| Iris | 150 × 5 (4 đặc trưng) | 3 lớp, 50 mẫu/lớp | UCI Iris: <https://archive.ics.uci.edu/dataset/53/iris>; CSV công khai dùng trong bài |
 | Sonar | 208 × 61 (60 đặc trưng) | M = 111, R = 97 | UCI Connectionist Bench: <https://archive.ics.uci.edu/dataset/151/connectionist+bench+sonar+mines+vs+rocks>; CSV theo liên kết trong sách: <https://raw.githubusercontent.com/jbrownlee/Datasets/master/sonar.csv> |
 
 - Các file được tải/đặt trong `data/` ngày **12/12/2026** để notebook chạy offline.
 - Kích thước file: Pima 23.278 bytes, Iris 4.549 bytes, Sonar 87.775 bytes.
 - Không có dữ liệu cá nhân do người thực hiện tạo ra. Nếu dùng lại ngoài mục đích học tập,
   xem điều khoản sử dụng của UCI Machine Learning Repository cho từng bộ dữ liệu.
-- Các file dữ liệu nhỏ này được phép đưa vào Git; tài liệu PDF gốc của giảng viên thì không.
 
-## Môi trường
+## Môi trường và chạy notebook
 
-- Conda `deep_learning`: `D:\anaconda3\envs\deep_learning\python.exe`
-- PyTorch 2.14.0 CPU, scikit-learn, pandas, numpy, matplotlib.
-- Đã cài thêm `tqdm` để đúng ví dụ Chương 8.
+- Conda `deep_learning`, Python 3.12.14.
+- PyTorch 2.14.0 CPU, scikit-learn, pandas, numpy, matplotlib, tqdm.
 
-## Chạy lại
-
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-Set-Location -LiteralPath "D:\workspace\DeepLearning_DDU1231\[Thực hành] Xây dựng mạng MLP"
-& "D:\anaconda3\envs\deep_learning\python.exe" -m nbconvert `
-  --to notebook --execute --inplace `
-  --ExecutePreprocessor.timeout=900 `
-  --ExecutePreprocessor.kernel_name=deep_learning mlp_pytorch.ipynb
+```cmd
+conda activate deep_learning
+jupyter lab
 ```
 
-Chưa commit/push. Tài liệu gốc trong `05 - Perceptron và Mạng học sâu/` và các bài
-đã hoàn thành khác không bị sửa.
+Mở `mlp_pytorch.ipynb` với kernel `Python (deep_learning)`.
+
+Hoặc chạy không giao diện:
+
+```cmd
+conda activate deep_learning
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 --ExecutePreprocessor.kernel_name=deep_learning mlp_pytorch.ipynb
+```

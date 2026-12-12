@@ -53,12 +53,12 @@ chỉ fit trên tập train của từng fold — không dùng validation/test �
 
 ## Chạy lại
 
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-cd "D:\workspace\DeepLearning_DDU1231\[Thực hành] Làm quen với quy trình máy học\titanic\work"
-& "D:\anaconda3\envs\deep_learning\python.exe" -m nbconvert `
-  --to notebook --execute --inplace `
-  --ExecutePreprocessor.kernel_name=deep_learning titanic.ipynb
+Từ thư mục `titanic/work`:
+
+```cmd
+conda activate deep_learning
+
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 --ExecutePreprocessor.kernel_name=deep_learning titanic.ipynb
 ```
 
-Không commit/push. Dữ liệu gốc trong `[Thực hành] Làm quen với quy trình máy học/titanic/*.csv` và bài Iris không bị sửa.
+Hoặc mở `jupyter lab` và chạy notebook với kernel `Python (deep_learning)`.

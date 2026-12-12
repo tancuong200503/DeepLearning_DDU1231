@@ -1,8 +1,8 @@
 # FER2013 — [Thực hành] Làm quen với quy trình máy học (đã hoàn thành)
 
 CNN nhỏ bằng PyTorch cho bài toán nhận diện 7 biểu cảm khuôn mặt, bám sát demo
-FER2013 của giảng viên (`[Thực hành] Làm quen với quy trình máy học/fer13/Fer13/code`). Không dùng kết quả giả:
-toàn bộ số liệu dưới đây lấy từ lần chạy thực tế trong `fer13.ipynb`.
+FER2013 của giảng viên trong `../Fer13/code`. Số liệu dưới đây lấy từ lần chạy
+thực tế trong `fer13.ipynb`.
 
 ## Kết quả thực tế
 
@@ -46,7 +46,7 @@ Classification report trên test:
 1. Đăng nhập Kaggle, mở trang competition ở trên và bấm **Join Competition**
    (chấp nhận rules).
 2. Vào tab **Data**, tải `fer2013.csv`.
-3. Đặt file vào `[Thực hành] Làm quen với quy trình máy học/fer13/work/data/fer2013/fer2013.csv`.
+3. Đặt file vào `data/fer2013/fer2013.csv`.
 4. Kiểm tra MD5:
 
 ```powershell
@@ -66,7 +66,7 @@ kaggle competitions download -c challenges-in-representation-learning-facial-exp
 ```
 work/
 ├── fer13.ipynb                  # notebook chính, đã chạy đủ 15 code cell
-├── data/fer2013/fer2013.csv     # dữ liệu (không commit)
+├── data/fer2013/fer2013.csv     # dữ liệu cục bộ
 ├── outputs/
 │   ├── best_cnn.pt              # checkpoint tốt nhất (epoch 24)
 │   ├── training_history.csv
@@ -97,14 +97,15 @@ Split dùng đúng chuẩn FER2013: `Training` → train, `PublicTest` → valid
 
 ## Chạy lại
 
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-cd "D:\workspace\DeepLearning_DDU1231\[Thực hành] Làm quen với quy trình máy học\fer13\work"
-& "D:\anaconda3\envs\deep_learning\python.exe" -m nbconvert `
-  --to notebook --execute --inplace `
-  --ExecutePreprocessor.timeout=1500 `
-  --ExecutePreprocessor.kernel_name=deep_learning fer13.ipynb
+Từ thư mục `fer13/work`:
+
+```cmd
+conda activate deep_learning
+
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1500 --ExecutePreprocessor.kernel_name=deep_learning fer13.ipynb
 ```
+
+Hoặc mở `jupyter lab` và chạy notebook với kernel `Python (deep_learning)`.
 
 ### Google Colab
 
@@ -118,7 +119,6 @@ tự dùng CUDA nếu có. Khi chạy trên Colab:
 
 ## Ghi chú
 
-- Không commit `data/fer2013/` và `downloads/` (xem `.gitignore`).
 - Kết quả 61,69% thấp hơn VGG16/ResNet trong demo gốc vì đây là CNN nhỏ,
   không dùng pretrained ImageNet và chỉ train 25 epoch trên CPU.
 - Muốn cải thiện (ngoài phạm vi bài tối giản): transfer learning ResNet18/VGG16,

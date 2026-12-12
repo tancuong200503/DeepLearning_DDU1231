@@ -9,8 +9,8 @@ dựa trên 4 tài liệu mới của giảng viên trong `02 - Qui trình học
 - `titanic_pytorch_s2.ipynb`: bản cấu hình hóa, lưu experiment, tuning 3 cấu hình.
 - `titanic_demo.zip`: bài mẫu sinh viên (4 mô hình sklearn, CV khoảng 0.83).
 
-Không lặp lại EDA chi tiết đã làm ở bài Titanic trước. Notebook này tái sử dụng
-feature engineering cũ và tập trung vào PyTorch + quy trình nộp Kaggle.
+Bài này kế thừa feature engineering từ bài Titanic trước và tập trung vào PyTorch
++ quy trình nộp Kaggle.
 
 ## Kết quả thực tế
 
@@ -62,7 +62,7 @@ public score **0.77511**, ngày 12/12/2026.*
 ├── HUONG_DAN_NOP_KAGGLE.md        # hướng dẫn tạo tài khoản, join, submit
 ├── data/                          # train/test/gender_submission
 ├── outputs/
-│   ├── best_mlp.pt                # checkpoint (không commit)
+│   ├── best_mlp.pt                # checkpoint cục bộ
 │   ├── training_history.csv
 │   ├── validation_report.txt
 │   ├── model_comparison.csv
@@ -85,15 +85,20 @@ public score **0.77511**, ngày 12/12/2026.*
 - Tái sử dụng `Title`, `FamilySize`, `IsAlone`, `HasCabin` từ bài trước thay vì
   chỉ one-hot các cột cơ bản như PDF.
 
-## Chạy lại
+## Môi trường và chạy notebook
 
-```powershell
-$env:PYTHONIOENCODING = "utf-8"
-Set-Location -LiteralPath "D:\workspace\DeepLearning_DDU1231\[Thực hành] Hiểu kỳ thi Titanic trên Kaggle"
-& "D:\anaconda3\envs\deep_learning\python.exe" -m nbconvert `
-  --to notebook --execute --inplace `
-  --ExecutePreprocessor.timeout=600 `
-  --ExecutePreprocessor.kernel_name=deep_learning kaggle_titanic_pytorch.ipynb
+```cmd
+conda activate deep_learning
+jupyter lab
+```
+
+Mở `kaggle_titanic_pytorch.ipynb` với kernel `Python (deep_learning)`.
+
+Hoặc chạy không giao diện:
+
+```cmd
+conda activate deep_learning
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 --ExecutePreprocessor.kernel_name=deep_learning kaggle_titanic_pytorch.ipynb
 ```
 
 ## Nộp bài
