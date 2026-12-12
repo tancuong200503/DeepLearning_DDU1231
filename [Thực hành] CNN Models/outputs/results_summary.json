@@ -1,0 +1,20 @@
+{
+  "cifar10": {
+    "train_size": 20000,
+    "test_size": 4000,
+    "epochs": 10,
+    "test_accuracy": 0.6205
+  },
+  "mnist_mlp": {
+    "epochs": 10,
+    "test_accuracy": 0.9236
+  },
+  "mnist_simple_cnn": {
+    "epochs": 5,
+    "test_accuracy": 0.988
+  },
+  "mnist_lenet5": {
+    "epochs": 5,
+    "test_accuracy": 0.986
+  }
+}

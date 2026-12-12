@@ -1,0 +1,5 @@
+model,epochs,test_accuracy
+MNIST MLP baseline,10,0.9236000180244446
+MNIST Simple CNN,5,0.988
+MNIST LeNet5,5,0.986
+CIFAR-10 CNN (20k subset),10,0.6205
