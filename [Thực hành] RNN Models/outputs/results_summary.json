@@ -1,0 +1,17 @@
+{
+  "airline": {
+    "lookback": 4,
+    "epochs": 2000,
+    "train_rmse": 19.2905,
+    "test_rmse": 76.2014
+  },
+  "text": {
+    "chars_used": 40000,
+    "vocab_size": 49,
+    "seq_length": 40,
+    "epochs": 10,
+    "best_loss_1layer": 2.7598,
+    "best_loss_2layers": 2.5724,
+    "generated_chars": 300
+  }
+}

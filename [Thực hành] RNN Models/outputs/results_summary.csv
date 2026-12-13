@@ -1,0 +1,5 @@
+,value
+airline_train_rmse,19.2905
+airline_test_rmse,76.2014
+text_loss_1layer,2.7598
+text_loss_2layers,2.5724
