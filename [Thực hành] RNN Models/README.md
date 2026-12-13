@@ -1,6 +1,6 @@
 # Thực hành RNN Models — Chapter 27–28
 
-Notebook bám sát **DLPytorch - Chapter 27-28 - RNN Model.pdf**:
+Nội dung thực hành dựa trên **DLPytorch - Chapter 27-28 - RNN Model.pdf**:
 
 - **Chương 27:** LSTM dự đoán chuỗi thời gian Airline Passengers.
 - **Chương 28:** sinh văn bản mức ký tự bằng LSTM trên *Alice's Adventures in Wonderland*.
@@ -18,8 +18,7 @@ Notebook bám sát **DLPytorch - Chapter 27-28 - RNN Model.pdf**:
 | Text epoch | 40 | **10 mỗi mô hình** |
 | Sinh văn bản | 1000 ký tự | **300 ký tự** |
 
-Các điều chỉnh trên để huấn luyện trên CPU trong thời gian hợp lý. Vì giảm dữ liệu,
-sequence length và số epoch, văn bản sinh ra sẽ thô và lặp hơn ví dụ trong sách.
+Cấu hình được rút gọn để huấn luyện trên CPU. Văn bản sinh ra còn lặp cụm; kết quả chi tiết ở phần sau.
 
 ## Kết quả thực tế
 
@@ -32,18 +31,18 @@ sequence length và số epoch, văn bản sinh ra sẽ thô và lặp hơn ví 
 | Train RMSE | **19.2905** |
 | Test RMSE | **76.2014** |
 
-Chuỗi không được detrend/chuẩn hóa (giống sách), nên RMSE test còn cao.
+Chuỗi giữ nguyên trend và chưa chuẩn hóa như trong sách; RMSE test cao hơn train.
 
 ### Sinh văn bản
 
-| Mô hình | Cross-entropy cuối |
+| Mô hình | Cross-entropy (epoch cuối) |
 |---|---|
 | LSTM 1 lớp, hidden 128 | **2.7598** |
 | LSTM 2 lớp, hidden 128, dropout 0.2 | **2.5724** |
 
 - Mô hình 2 lớp có loss thấp hơn sau 10 epoch.
-- Văn bản sinh ra từ prompt `"made her feel very sleepy and stupid), w"` vẫn còn lặp cụm
-  (`"the was io the"`) do chưa đủ dữ liệu/epoch; đây là hạn chế của cấu hình rút gọn.
+- Văn bản sinh ra từ prompt `"made her feel very sleepy and stupid), w"` còn lặp cụm
+  (`"the was io the"`); đây là kết quả với cấu hình rút gọn.
 - Nội dung đầy đủ lưu tại `outputs/generated_text.txt`.
 
 ## Cấu trúc
@@ -77,7 +76,7 @@ Chuỗi không được detrend/chuẩn hóa (giống sách), nên RMSE test cò
   <https://www.gutenberg.org/ebooks/11>. Bản plain text dùng để tạo
   `data/wonderland.txt`; header/footer Gutenberg đã được loại bỏ.
 
-Dữ liệu công khai, kích thước nhỏ, dùng cho học tập.
+Các bộ dữ liệu công khai, kích thước nhỏ, phục vụ mục đích học tập.
 
 ## Môi trường và chạy notebook
 
@@ -97,4 +96,4 @@ conda activate deep_learning
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 --ExecutePreprocessor.kernel_name=deep_learning rnn_models.ipynb
 ```
 
-Code tự chọn CUDA nếu có và quay về CPU nếu không.
+Notebook tự chọn CUDA nếu có, ngược lại dùng CPU.
