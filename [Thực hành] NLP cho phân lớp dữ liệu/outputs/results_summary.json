@@ -1,0 +1,30 @@
+{
+  "train_size": 1800,
+  "test_size": 200,
+  "bow_vocab": 5000,
+  "tfidf_vocab": 5000,
+  "embedding_vocab": 24022,
+  "max_len": 1385,
+  "results": [
+    {
+      "model": "BoW binary + MLP",
+      "accuracy": 0.9,
+      "f1": 0.8969072164948454
+    },
+    {
+      "model": "TF-IDF + MLP",
+      "accuracy": 0.89,
+      "f1": 0.8865979381443299
+    },
+    {
+      "model": "Embedding + CNN",
+      "accuracy": 0.73,
+      "f1": 0.7216494845360825
+    },
+    {
+      "model": "Embedding + n-gram CNN",
+      "accuracy": 0.61,
+      "f1": 0.6138613861386139
+    }
+  ]
+}
