@@ -1,0 +1,57 @@
+{
+  "config": {
+    "n_sentences": 3000,
+    "train_size": 2400,
+    "val_size": 300,
+    "test_size": 300,
+    "d_model": 128,
+    "n_layers": 2,
+    "heads": 4,
+    "d_k": 32,
+    "d_v": 32,
+    "d_ff": 256,
+    "dropout": 0.1,
+    "epochs": 12,
+    "batch_size": 64
+  },
+  "vocab": {
+    "encoder": 1297,
+    "decoder": 1828,
+    "enc_seq_len": 6,
+    "dec_seq_len": 10
+  },
+  "metrics": {
+    "best_val_loss": 3.6796,
+    "test_loss": 3.4756,
+    "test_accuracy": 0.5069,
+    "train_loss_last": 1.154,
+    "val_loss_last": 4.0808
+  },
+  "sample_translations": [
+    {
+      "source": "was it you tom",
+      "expected": "warst du es tom",
+      "predicted": "tom hat es tom ihnen <eos>"
+    },
+    {
+      "source": "i cant remember",
+      "expected": "ich kann mich nicht erinnern",
+      "predicted": "ich kann nicht ich nicht <eos>"
+    },
+    {
+      "source": "i love beef",
+      "expected": "ich liebe rindfleisch",
+      "predicted": "ich liebe die tur <eos>"
+    },
+    {
+      "source": "this is my car",
+      "expected": "das ist mein auto",
+      "predicted": "das ist mein auto <eos>"
+    },
+    {
+      "source": "tom is sleeping",
+      "expected": "tom schlaft",
+      "predicted": "tom ist am leben <eos>"
+    }
+  ]
+}
