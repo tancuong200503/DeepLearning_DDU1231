@@ -1,0 +1,202 @@
+\documentclass[a4paper,12pt]{article}
+
+% --- Tiếng Việt + mã UTF-8 ---
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% --- Bố cục ---
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=2cm}
+
+% --- Bảng và hình ---
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{../../}}
+
+% --- Liên kết ---
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+% ===================== TRANG BÌA =====================
+\begin{center}
+ỦY BAN NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC SÀI GÒN\\
+KHOA TOÁN -- ỨNG DỤNG\\[0.6cm]
+
+\includegraphics[width=4cm]{SGU-LOGO.png}\\[0.6cm]
+
+{\Large\bfseries CHUYỂN CÁC NOTEBOOK HỌC SÂU\\[0.2cm]
+SANG PYTORCH}\\[0.5cm]
+
+{\large Báo cáo bài tập lớn BTL03 -- môn Học sâu}\\[1.0cm]
+
+\vfill
+
+\begin{tabular}{cll}
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} \\
+\hline
+1 & Đinh Quang Minh & 3123580024 \\
+2 & Dương Tấn Cường & 3123580004 \\
+3 & Lê Thành Duy & 3123580007 \\
+\hline
+\multicolumn{3}{l}{Lớp: DDU1231} \\
+\multicolumn{3}{l}{Ngành: Khoa học dữ liệu} \\
+\multicolumn{3}{l}{Giảng viên hướng dẫn: TS. Đỗ Như Tài} \\
+\end{tabular}
+
+\vfill
+
+Học kỳ I, năm học 2026\\
+TP. Hồ Chí Minh, tháng 11 năm 2026
+\end{center}
+
+\newpage
+
+% ===================== 1. TỔNG QUAN =====================
+\section*{1. Yêu cầu và phạm vi công việc}
+
+Đề bài yêu cầu chuyển các file notebook trong thư mục \texttt{BTL03/} từ Keras/TensorFlow sang
+\textbf{PyTorch}. Các file hiện tại được \textbf{giữ nguyên}; mỗi file chuyển đổi được lưu thành một
+file mới có hậu tố \texttt{\_pytorch}. Kiến trúc mạng và siêu tham số của đề gốc được giữ nguyên,
+chỉ thay cách cài đặt bằng PyTorch.
+
+Có năm notebook thuộc nhóm PyTorch sau khi hoàn thành:
+
+\begin{table}[h]
+\centering
+\caption{Danh sách file đã chuyển đổi (bỏ đuôi \texttt{.ipynb}). Dòng đầu là file mẫu có sẵn, không chỉnh sửa.}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{5.4cm}p{6.2cm}rr}
+\toprule
+File PyTorch & Kiến trúc chính & Tham số & Epoch \\
+\midrule
+\texttt{MNIST\_MLP\_pytorch} & MLP $784\to256\to256\to10$ & 269.322 & 30 \\
+\texttt{1\_MNIST\_CNN\_pytorch} & Conv 64-128-256, FC 512-512-10 & 1.817.610 & 30 \\
+\texttt{2\_Human\_Gender\_CNN\_pytorch} & Conv 16-32-64-128-256, FC 1024-1024-2 & 4.063.570 & 30 \\
+\texttt{3\_Emotion\_Reg\_CNN\_pytorch} & Conv 64-64-128-128-218-218, FC 1024-7 & 19.028.287 & 15 \\
+\texttt{MNIST\_CNN\_LSTM\_pytorch} & Conv 64-128-256 $\to$ 2 LSTM 128 $\to$ Linear 1 & 1.748.097 & 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trong đó \texttt{MNIST\_MLP\_pytorch} đã có sẵn trong đề bài nên giữ nguyên, làm mẫu về phong
+cách chuyển đổi cho bốn file còn lại.
+
+\newpage
+
+% ===================== 2. CÁCH CHUYỂN =====================
+\section*{2. Cách chuyển đổi}
+
+Bảng dưới liệt kê các cặp API tương ứng giữa Keras và PyTorch được dùng trong các notebook. Đây là
+phần thay đổi cốt lõi; phần còn lại (vòng lặp epoch, in loss, vẽ biểu đồ) chỉ đổi cú pháp.
+
+\begin{table}[h]
+\centering
+\caption{Ánh xạ từ Keras sang PyTorch.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{6.0cm}p{7.8cm}}
+\toprule
+Keras / TensorFlow & PyTorch \\
+\midrule
+\texttt{Dense}, \texttt{Conv2D}, \texttt{Dropout} & \texttt{nn.Linear}, \texttt{nn.Conv2d}, \texttt{nn.Dropout} \\
+\texttt{MaxPooling2D} & \texttt{nn.MaxPool2d} \\
+\texttt{LSTM(return\_sequences=True)} & \texttt{nn.LSTM(batch\_first=True)} + lấy timestep cuối \\
+\texttt{TimeDistributed(Conv2D(...))} & đổi shape $(B,T,C,H,W)\to(BT,C,H,W)$, dùng chung lớp Conv \\
+\texttt{to\_categorical(y)} & không cần; \texttt{CrossEntropyLoss} nhận nhãn nguyên \\
+\texttt{categorical\_crossentropy} & \texttt{nn.CrossEntropyLoss()} \\
+\texttt{mean\_absolute\_error} & \texttt{nn.L1Loss()} \\
+\texttt{Adam(lr=...)}, \texttt{SGD(lr=...)} & \texttt{optim.Adam(...)}, \texttt{optim.SGD(...)} \\
+\texttt{model.fit(...)} & vòng lặp \texttt{forward $\to$ loss $\to$ backward $\to$ step} \\
+\texttt{model.predict(...)} & \texttt{model.eval()} + \texttt{torch.no\_grad()} \\
+\texttt{model.get\_layer("fc2").output} & \texttt{register\_forward\_hook} trên \texttt{model.fc2} \\
+\texttt{GlobalAveragePooling2D()} & \texttt{mean(dim=(2,3))} trên output của \texttt{pool3} \\
+\texttt{plot\_model} / \texttt{model\_to\_dot} & \texttt{visualtorch.render} (có fallback nếu thiếu) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\medskip
+
+\textbf{Dữ liệu.} Hai notebook MNIST đọc trực tiếp bộ dữ liệu có sẵn trong
+\texttt{BTL03/1. MLP/data/MNIST/raw} với \texttt{download=False}, không cần kết nối mạng.
+
+Bản \texttt{3\_Emotion\_Reg\_CNN} thay hai file CSV one-hot (không có trong repo) bằng ảnh FER2013 có
+sẵn trong \texttt{Emotion\_Recognition/data} (28.709 ảnh train, 7.178 ảnh test, $48\times48$ xám).
+Nhãn được ánh xạ đúng theo hàm \texttt{get\_emotion} của bản gốc:
+$0=$ angry, $1=$ disgust, $2=$ fear, $3=$ happy, $4=$ sad, $5=$ surprise, $6=$ neutral.
+
+Bản \texttt{2\_Human\_Gender\_CNN} thay bốn file \texttt{.npy} (tải từ Google Drive, không có trong
+repo) bằng cùng bộ ảnh FER2013 resize lên $64\times64$. Vì không có nhãn giới tính thật, nhãn nhị
+phân được tạo từ độ sáng trung bình của ảnh (sáng hơn $130/255$ $\to$ lớp 1). Đây là \textbf{nhãn giả
+chỉ để minh hoạ pipeline}; trong notebook đã ghi chú rõ rằng khi có file \texttt{.npy} thật chỉ cần
+thay cell dữ liệu, phần mô hình và huấn luyện giữ nguyên.
+
+\newpage
+
+% ===================== 3. KẾT QUẢ =====================
+\section*{3. Kết quả kiểm tra}
+
+Vì mô hình Emotion CNN trên CPU có thể mất nhiều giờ cho 15 epoch (đề ghi 5 giờ trên Core i7), còn
+CNN+LSTM có thể mất hơn 10 giờ, cả bốn notebook được \textbf{kiểm tra bằng bản thu nhỏ}: giảm số
+epoch xuống 1 và giới hạn số mẫu. Bản chính vẫn giữ nguyên số epoch của đề và không chứa output,
+giống file mẫu có sẵn.
+
+\begin{table}[h]
+\centering
+\caption{Kết quả smoke test (1 epoch, dữ liệu thu nhỏ). Các con số chỉ dùng để khẳng định pipeline
+chạy được, không phải chất lượng cuối của mô hình.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{2.4cm}p{3.6cm}p{2.6cm}p{4.0cm}r}
+\toprule
+Notebook & Dữ liệu smoke & Loss & Metric & Cell lỗi \\
+\midrule
+MNIST CNN & toàn bộ 60.000 ảnh train & 2,294 (val) & val acc 0,276 & 0 \\
+Gender CNN & 10 ảnh/lớp (70 ảnh) & 0,692 & acc 0,543 & 0 \\
+Emotion CNN & 10 ảnh/lớp (70 ảnh) & 1,946 & acc 0,143 & 0 \\
+CNN + LSTM & 1.000 train / 200 test & MAE 19,56 & dự đoán 0,11 / thật 16 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tất cả bốn notebook đều chạy qua lệnh
+\texttt{jupyter nbconvert} \texttt{--to notebook --execute} với \textbf{không có cell nào báo lỗi}, sinh đủ
+các biểu đồ PCA (riêng bản MNIST CNN) và ảnh minh hoạ dự đoán. Các bản thu nhỏ đã được xoá sau khi
+kiểm tra.
+
+\medskip
+
+Một chi tiết đáng ghi: trong bản MNIST CNN, 1 epoch trên toàn bộ 60.000 ảnh mất 1,54 phút trên CPU
+Ryzen 7 5700U — theo đó 30 epoch dự kiến khoảng 46 phút, vẫn nhanh hơn con số 105 phút mà đề ghi
+cho Core i7. Dù vậy số epoch vẫn giữ nguyên là 30 để kết quả có thể đối chiếu với bản gốc.
+
+\newpage
+
+% ===================== 4. KẾT LUẬN =====================
+\section*{4. Nhận xét và kết luận}
+
+\begin{itemize}
+  \item Cả năm notebook PyTorch đều dùng chung một cấu trúc: nạp dữ liệu $\to$ khai báo
+        \texttt{nn.Module} $\to$ vòng lặp huấn luyện $\to$ đánh giá $\to$ minh hoạ, nên dễ đối chiếu
+        với bản Keras gốc từng cell một.
+  \item Kiến trúc và siêu tham số được giữ đúng đề: số kênh tích chập, số nơ-ron lớp fully-connected,
+        dropout, optimizer và số epoch đều không đổi. Nhờ vậy các con số loss/accuracy sau này có thể
+        so sánh trực tiếp với bản gốc.
+  \item Chuyển \texttt{TimeDistributed} sang reshape theo timestep và lấy đặc trưng trung gian bằng
+        forward hook là hai chỗ cần cẩn thận nhất — nếu quên \texttt{hook.remove()} hoặc quên gọi
+        \texttt{model.eval()} thì kết quả sẽ sai dù code vẫn chạy.
+  \item Với dữ liệu không có sẵn, việc thay bằng ảnh FER2013 giúp notebook chạy được ngay. Riêng bài
+        Gender dùng nhãn giả nên không có ý nghĩa phân loại giới tính thật; đây là điểm hạn chế cần
+        nhớ khi trình bày lại kết quả.
+  \item Tổng thể: yêu cầu "giữ file cũ, thêm file mới có hậu tố \texttt{\_pytorch}, dùng PyTorch"
+        đã hoàn thành; năm notebook mới đều tồn tại cạnh bản gốc và chạy được từ đầu đến cuối.
+\end{itemize}
+
+\end{document}

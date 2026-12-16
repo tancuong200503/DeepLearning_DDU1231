@@ -1,0 +1,29 @@
+# File nén, dữ liệu lớn và checkpoint
+*.zip
+data/
+**/data/
+Emotion_Recognition/
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+
+# Cache Python/Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+
+# File tạm / hệ điều hành
+*.tmp
+*.log
+*.bak
+*.swp
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Giữ báo cáo PDF dù .gitignore ở thư mục gốc có *.pdf
+!report/report.pdf
