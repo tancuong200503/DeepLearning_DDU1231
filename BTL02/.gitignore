@@ -1,0 +1,46 @@
+# File nén, dataset lớn, cache, checkpoint
+*.zip
+data/
+**/data/
+*.npy
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+experiments/cache/
+experiments/models/
+
+# Cache Python/Jupyter và môi trường ảo
+__pycache__/
+**/__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+.venv/
+venv/
+
+# Thông tin đăng nhập nếu có
+.env
+.env.*
+kaggle.json
+credentials.json
+*.key
+*.pem
+*.swp
+
+# File tạm / hệ điều hành
+*.tmp
+*.log
+*.bak
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Đề bài gốc giữ local, không đưa lên Git
+Emotion_Recognition.pdf
+
+# Giữ báo cáo PDF và hình PDF của báo cáo dù .gitignore gốc có *.pdf
+!report/report.pdf
+!report/figures/*.pdf
